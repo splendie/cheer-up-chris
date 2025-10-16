@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cheer Up! 💕</title>
+    <title>Reasons Why You're Awesome 💙</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
@@ -21,6 +21,21 @@
       }
       .float-animation {
         animation: float 2s ease-out forwards;
+      }
+      @keyframes swim {
+        0%,
+        100% {
+          transform: translateX(0) translateY(0);
+        }
+        25% {
+          transform: translateX(10px) translateY(-5px);
+        }
+        75% {
+          transform: translateX(-10px) translateY(5px);
+        }
+      }
+      .swim-animation {
+        animation: swim 4s ease-in-out infinite;
       }
     </style>
   </head>
@@ -42,98 +57,54 @@
         </svg>
       );
 
-      const Star = ({ size = 24, className = "" }) => (
-        <svg
-          width={size}
-          height={size}
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          className={className}
-        >
-          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-        </svg>
-      );
-
-      const Sun = ({ size = 24, className = "" }) => (
-        <svg
-          width={size}
-          height={size}
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          className={className}
-        >
-          <circle cx="12" cy="12" r="5" />
-          <line x1="12" y1="1" x2="12" y2="3" />
-          <line x1="12" y1="21" x2="12" y2="23" />
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-          <line x1="1" y1="12" x2="3" y2="12" />
-          <line x1="21" y1="12" x2="23" y2="12" />
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-        </svg>
-      );
-
-      const Sparkles = ({ size = 24, className = "" }) => (
-        <svg
-          width={size}
-          height={size}
-          viewBox="0 0 24 24"
-          fill="currentColor"
-          className={className}
-        >
-          <path d="M12 0l2.5 7.5L22 10l-7.5 2.5L12 20l-2.5-7.5L2 10l7.5-2.5z" />
-          <path d="M19 2l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" />
-          <path d="M19 16l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" />
-        </svg>
-      );
-
-      const Smile = ({ size = 24, className = "" }) => (
-        <svg
-          width={size}
-          height={size}
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          className={className}
-        >
-          <circle cx="12" cy="12" r="10" />
-          <path d="M8 14s1.5 2 4 2 4-2 4-2" />
-          <line x1="9" y1="9" x2="9.01" y2="9" />
-          <line x1="15" y1="9" x2="15.01" y2="9" />
-        </svg>
-      );
-
       function CheerUpPage() {
         const [clicks, setClicks] = useState(0);
         const [floatingHearts, setFloatingHearts] = useState([]);
-        const [currentMessage, setCurrentMessage] = useState(0);
+        const [currentCard, setCurrentCard] = useState(0);
 
-        const messages = [
-          "You're absolutely amazing! 🌟",
-          "This tough time will pass 💪",
-          "You've got this! 🚀",
-          "Better days are coming ☀️",
-          "You're stronger than you know 💙",
-          "I believe in you! ⭐",
-          "You make the world brighter 🌈",
-        ];
-
-        const encouragements = [
-          "Remember: storms don't last forever",
-          "You've overcome challenges before",
-          "Taking it one day at a time is okay",
-          "You're doing better than you think",
-          "It's okay to not be okay right now",
+        const cards = [
+          {
+            text: "You're funny, sometimes in a dark way, which I like. Although I realized for some people, being the comedian in the room is a default role they adopted early in life. And some of these people struggle with dark thoughts when they're alone. Idk where I'm going with this. Just stating what's in my mind.",
+            image:
+              "https://images.unsplash.com/photo-1545671913-b89ac1b4ac10?w=800&q=80",
+            animal: "🐙",
+          },
+          {
+            text: "You're observant, tactful, respectful, and emotionally intelligent.",
+            image:
+              "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&q=80",
+            animal: "🐳",
+          },
+          {
+            text: "You're super smart :)",
+            image:
+              "https://images.unsplash.com/photo-1560275619-4662e36fa65c?w=800&q=80",
+            animal: "🦈",
+          },
+          {
+            text: "You do interesting and cool things.",
+            image:
+              "https://images.unsplash.com/photo-1533318087102-b3ad366ed041?w=800&q=80",
+            animal: "🦦",
+          },
+          {
+            text: "You're an introvert, like me 😁",
+            image:
+              "https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?w=800&q=80",
+            animal: "🐙",
+          },
+          {
+            text: "You're nerdy in your own flavor.",
+            image:
+              "https://images.unsplash.com/photo-1564731071754-003fd6adf10a?w=800&q=80",
+            animal: "🐳",
+          },
         ];
 
         useEffect(() => {
           const timer = setInterval(() => {
-            setCurrentMessage((prev) => (prev + 1) % messages.length);
-          }, 4000);
+            setCurrentCard((prev) => (prev + 1) % cards.length);
+          }, 5000);
           return () => clearInterval(timer);
         }, []);
 
@@ -160,26 +131,44 @@
 
         return (
           <div
-            className="min-h-screen bg-gradient-to-br from-purple-400 via-pink-400 to-yellow-300 relative overflow-hidden cursor-pointer"
+            className="min-h-screen bg-gradient-to-br from-blue-900 via-blue-600 to-cyan-400 relative overflow-hidden cursor-pointer"
             onClick={handleClick}
           >
+            {/* Floating sea creatures */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
-              {[...Array(20)].map((_, i) => (
+              {["🐙", "🐳", "🦈", "🦦", "🐠", "🐡"].map((emoji, i) => (
                 <div
                   key={i}
-                  className="absolute animate-pulse"
+                  className="absolute swim-animation text-4xl opacity-30"
                   style={{
                     left: `${Math.random() * 100}%`,
                     top: `${Math.random() * 100}%`,
-                    animationDelay: `${Math.random() * 2}s`,
-                    animationDuration: `${2 + Math.random() * 2}s`,
+                    animationDelay: `${Math.random() * 4}s`,
+                    animationDuration: `${3 + Math.random() * 3}s`,
                   }}
                 >
-                  <Star
-                    size={12 + Math.random() * 12}
-                    className="text-white opacity-60"
-                  />
+                  {emoji}
                 </div>
+              ))}
+            </div>
+
+            {/* Bubbles */}
+            <div className="absolute inset-0 overflow-hidden pointer-events-none">
+              {[...Array(15)].map((_, i) => (
+                <div
+                  key={i}
+                  className="absolute rounded-full bg-white opacity-20"
+                  style={{
+                    left: `${Math.random() * 100}%`,
+                    bottom: "-20px",
+                    width: `${10 + Math.random() * 30}px`,
+                    height: `${10 + Math.random() * 30}px`,
+                    animation: `float ${
+                      5 + Math.random() * 10
+                    }s ease-in infinite`,
+                    animationDelay: `${Math.random() * 5}s`,
+                  }}
+                />
               ))}
             </div>
 
@@ -192,65 +181,91 @@
                   top: heart.y,
                 }}
               >
-                <Heart size={24} className="text-red-500" />
+                <Heart size={24} className="text-pink-300" />
               </div>
             ))}
 
             <div className="relative z-10 flex flex-col items-center justify-center min-h-screen p-8 text-center">
-              <div className="mb-8 animate-bounce">
-                <Sun size={80} className="text-yellow-300 mx-auto mb-4" />
+              <div className="mb-8">
+                <h1 className="text-7xl mb-4 animate-bounce">🌊</h1>
               </div>
 
-              <h1 className="text-6xl font-bold text-white mb-6 drop-shadow-lg animate-pulse">
-                Hey You!
+              <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 drop-shadow-lg">
+                Reasons You're Awesome
               </h1>
 
-              <div className="bg-white bg-opacity-90 rounded-3xl p-8 max-w-2xl mb-8 shadow-2xl transform hover:scale-105 transition-transform">
-                <div className="flex items-center justify-center mb-4">
-                  <Sparkles size={32} className="text-yellow-500 mr-2" />
-                  <h2 className="text-3xl font-bold text-purple-600">
-                    {messages[currentMessage]}
-                  </h2>
-                  <Sparkles size={32} className="text-yellow-500 ml-2" />
+              {/* Main card with sea animal photo */}
+              <div className="bg-white bg-opacity-95 rounded-3xl overflow-hidden max-w-3xl mb-8 shadow-2xl transform hover:scale-105 transition-transform">
+                <div className="relative h-64 md:h-80 overflow-hidden">
+                  <img
+                    src={cards[currentCard].image}
+                    alt="Sea creature"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute top-4 right-4 text-6xl">
+                    {cards[currentCard].animal}
+                  </div>
                 </div>
-
-                <p className="text-xl text-gray-700 leading-relaxed">
-                  {
-                    encouragements[
-                      Math.floor(
-                        (currentMessage * encouragements.length) /
-                          messages.length
-                      )
-                    ]
-                  }
-                </p>
+                <div className="p-8">
+                  <p className="text-xl md:text-2xl text-gray-800 leading-relaxed">
+                    {cards[currentCard].text}
+                  </p>
+                </div>
               </div>
 
-              <div className="bg-pink-500 bg-opacity-80 rounded-full px-8 py-4 mb-6 transform hover:scale-110 transition-transform">
+              {/* Progress dots */}
+              <div className="flex gap-2 mb-6">
+                {cards.map((_, index) => (
+                  <div
+                    key={index}
+                    className={`w-3 h-3 rounded-full transition-all ${
+                      index === currentCard
+                        ? "bg-white w-8"
+                        : "bg-white bg-opacity-40"
+                    }`}
+                  />
+                ))}
+              </div>
+
+              <div className="bg-cyan-400 bg-opacity-90 rounded-full px-8 py-4 mb-6 transform hover:scale-110 transition-transform">
                 <p className="text-white font-semibold flex items-center justify-center">
-                  <Smile size={24} className="mr-2" />
-                  Click anywhere for some love!
-                  <Heart size={24} className="ml-2" />
+                  💙 Click anywhere to send some love! 💙
                 </p>
               </div>
 
               {clicks > 0 && (
                 <div className="bg-white bg-opacity-90 rounded-full px-6 py-3 animate-bounce">
-                  <p className="text-purple-600 font-bold text-lg">
-                    {clicks} {clicks === 1 ? "dose" : "doses"} of positivity
-                    sent! 💕
+                  <p className="text-blue-600 font-bold text-lg">
+                    {clicks} wave{clicks === 1 ? "" : "s"} of appreciation sent!
+                    🌊
                   </p>
                 </div>
               )}
 
-              {clicks > 10 && (
-                <div className="mt-6 bg-gradient-to-r from-pink-500 to-purple-500 rounded-2xl p-6 animate-pulse">
+              {clicks > 15 && (
+                <div className="mt-6 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-2xl p-6 animate-pulse">
                   <p className="text-white text-2xl font-bold">
-                    You're absolutely loved! Keep going! 🌈✨
+                    You're valued more than you know 💙✨
                   </p>
                 </div>
               )}
             </div>
+
+            <style>{`
+                        @keyframes float {
+                            0% {
+                                transform: translateY(0);
+                                opacity: 0;
+                            }
+                            10% {
+                                opacity: 1;
+                            }
+                            100% {
+                                transform: translateY(-100vh);
+                                opacity: 0;
+                            }
+                        }
+                    `}</style>
           </div>
         );
       }
