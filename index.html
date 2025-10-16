@@ -64,47 +64,59 @@
 
         const cards = [
           {
-            text: "You're funny, sometimes in a dark way, which I like. Although I realized for some people, being the comedian in the room is a default role they adopted early in life. And some of these people struggle with dark thoughts when they're alone. Idk where I'm going with this. Just stating what's in my mind.",
-            image:
-              "https://images.unsplash.com/photo-1545671913-b89ac1b4ac10?w=800&q=80",
-            animal: "🐙",
-          },
-          {
-            text: "You're observant, tactful, respectful, and emotionally intelligent.",
-            image:
-              "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&q=80",
-            animal: "🐳",
-          },
-          {
-            text: "You're super smart :)",
+            text: "You're funny, sometimes in a dark way, which I appreciate. I know that for some people, being the comedian in the room is a default role they adopted early in life, and sometimes those same people struggle with dark thoughts when alone. Idk where I'm going with this, just sharing what's on my mind.",
             image:
               "https://images.unsplash.com/photo-1560275619-4662e36fa65c?w=800&q=80",
             animal: "🦈",
           },
           {
-            text: "You do interesting and cool things.",
+            text: "You're observant, tactful, respectful, and emotionally intelligent. You hold space for me in ways that feel respectful and generous",
             image:
-              "https://images.unsplash.com/photo-1533318087102-b3ad366ed041?w=800&q=80",
-            animal: "🦦",
+              "https://plus.unsplash.com/premium_photo-1724326376767-f6a3166677e0?w=800&q=80",
+            animal: "🐳",
           },
           {
-            text: "You're an introvert, like me 😁",
+            text: "You're brilliant :)",
             image:
-              "https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?w=800&q=80",
+              "https://images.unsplash.com/photo-1545671913-b89ac1b4ac10?w=800&q=80",
             animal: "🐙",
           },
           {
-            text: "You're nerdy in your own flavor.",
+            text: "You're chill, and you do genuinely interesting and cool things",
             image:
-              "https://images.unsplash.com/photo-1564731071754-003fd6adf10a?w=800&q=80",
-            animal: "🐳",
+              "https://images.unsplash.com/photo-1563376215-385ee8c518d8?w=800&q=80",
+            animal: "🦦",
+          },
+          {
+            text: "You treat people with genuine kindness",
+            image:
+              "https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?w=800&q=80",
+            animal: "🐢",
+          },
+          {
+            text: "You're nerdy in your own flavor",
+            image:
+              "https://images.unsplash.com/photo-1618075254460-429d47b887c7?w=800&q=80",
+            animal: "🦭",
+          },
+          {
+            text: "You're reliably thoughtful in ways that make me feel seen and valued",
+            image:
+              "https://images.unsplash.com/photo-1466179262313-02a151abfb3e?w=800&q=80",
+            animal: "🪼",
+          },
+          {
+            text: "Being with you feels calming and grounding",
+            image:
+              "https://images.unsplash.com/photo-1524704654690-b56c05c78a00?w=800&q=80",
+            animal: "🐟",
           },
         ];
 
         useEffect(() => {
           const timer = setInterval(() => {
             setCurrentCard((prev) => (prev + 1) % cards.length);
-          }, 5000);
+          }, 7000);
           return () => clearInterval(timer);
         }, []);
 
@@ -136,7 +148,7 @@
           >
             {/* Floating sea creatures */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
-              {["🐙", "🐳", "🦈", "🦦", "🐠", "🐡"].map((emoji, i) => (
+              {["🦈", "🐳", "🐙", "🐢", "🐟", "🪼"].map((emoji, i) => (
                 <div
                   key={i}
                   className="absolute swim-animation text-4xl opacity-30"
@@ -191,7 +203,7 @@
               </div>
 
               <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 drop-shadow-lg">
-                Reasons You're Awesome
+                Hey you. Yes, you, Chris. Here's Reasons Why You're Awesome
               </h1>
 
               {/* Main card with sea animal photo */}
